@@ -2,7 +2,7 @@
 package dev.solarskies.fishtracker;
 
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -72,7 +72,7 @@ final class TrackerScreen extends Screen {
 	}
 
 	private void nav(String label, int index, boolean target) {
-		SolarButton b = new SolarButton.Nav(Component.literal(label), side - 8, 0, target == allTime, () -> { if (target != allTime) minecraft.gui.setScreen(new TrackerScreen(target)); });
+		SolarButton b = new SolarButton.Nav(Component.literal(label), side - 8, 0, target == allTime, () -> { if (target != allTime) minecraft.setScreen(new TrackerScreen(target)); });
 		b.setPosition(px + 5, py + HEADER + 6 + index * (SolarButton.H + 2));
 		addRenderableWidget(b);
 	}
@@ -137,10 +137,10 @@ final class TrackerScreen extends Screen {
 	// ---------------------------------------------------------------- drawing
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+	public void render(GuiGraphics g, int mx, int my, float delta) {
 		if (moving) {
 			String hint = "Drag the panel. Press Esc when you're done.";
-			g.text(font, hint, (width - font.width(hint)) / 2, height / 2 - 4, Draw.TEXT, true);
+			g.drawString(font, hint, (width - font.width(hint)) / 2, height / 2 - 4, Draw.TEXT, true);
 			Hud.panel(g, font);
 			return;
 		}
@@ -153,11 +153,11 @@ final class TrackerScreen extends Screen {
 
 		g.blit(RenderPipelines.GUI_TEXTURED, LOGO, px + 8, py + 4, 0, 0, LOGO_W, LOGO_H, 256, 104, 256, 104);
 		int x = px + 8 + LOGO_W + 7;
-		g.text(font, "Fishing Tracker", x, py + 12, Draw.GOLD, true);
-		g.text(font, VERSION, x + font.width("Fishing Tracker") + 6, py + 12, Draw.FAINT, false);
+		g.drawString(font, "Fishing Tracker", x, py + 12, Draw.GOLD, true);
+		g.drawString(font, VERSION, x + font.width("Fishing Tracker") + 6, py + 12, Draw.FAINT, false);
 		String time = "Fished " + stats().time();
-		if (pw >= 400) g.text(font, time, right - 10 - font.width(time), py + 12, Draw.MUTED, false);
-		g.text(font, "Panel", px + 40, bottom - FOOTER + 10, Draw.MUTED, false);
+		if (pw >= 400) g.drawString(font, time, right - 10 - font.width(time), py + 12, Draw.MUTED, false);
+		g.drawString(font, "Panel", px + 40, bottom - FOOTER + 10, Draw.MUTED, false);
 
 		scroll = Math.max(0, Math.min(scroll, length - ch));
 		g.enableScissor(cx, cy, cx + cw, cy + ch);
@@ -169,11 +169,11 @@ final class TrackerScreen extends Screen {
 			Draw.round(g, cx + cw + 3, cy, cx + cw + 5, cy + ch, Draw.CARD);
 			Draw.round(g, cx + cw + 3, ty, cx + cw + 5, ty + thumb, Draw.ACCENT_DIM);
 		}
-		super.extractRenderState(g, mx, my, delta); // buttons
+		super.render(g, mx, my, delta); // buttons
 	}
 
 	/** Draws the cards from {@code y} down and returns where they end. */
-	private int content(GuiGraphicsExtractor g, int y) {
+	private int content(GuiGraphics g, int y) {
 		Stats s = stats();
 		String[][] tiles = {
 				{"Fish", Catch.format(s.fish), s.perHour(s.fish)},
@@ -186,15 +186,15 @@ final class TrackerScreen extends Screen {
 			int x = cx + i % cols * (tw + GAP), ty = y + i / cols * (42 + GAP);
 			Draw.round(g, x, ty, x + tw, ty + 42, Draw.CARD);
 			g.fill(x + 1, ty, x + tw - 1, ty + 1, Draw.ACCENT_DIM);
-			g.text(font, tiles[i][0], x + 7, ty + 6, Draw.MUTED, false);
-			g.text(font, tiles[i][1], x + 7, ty + 17, Draw.TEXT, false);
-			if (tiles[i][2] != null) g.text(font, tiles[i][2] + "/hour", x + 7, ty + 29, Draw.GOLD, false);
+			g.drawString(font, tiles[i][0], x + 7, ty + 6, Draw.MUTED, false);
+			g.drawString(font, tiles[i][1], x + 7, ty + 17, Draw.TEXT, false);
+			if (tiles[i][2] != null) g.drawString(font, tiles[i][2] + "/hour", x + 7, ty + 29, Draw.GOLD, false);
 		}
 		y += (tiles.length / cols) * (42 + GAP);
 
 		if (s.fish == 0) {
 			Draw.round(g, cx, y, cx + cw, y + 24, Draw.CARD);
-			g.text(font, SolarButton.clip(font, "No catches yet. Go fishing!", cw - 2 * PAD), cx + PAD, y + 8, Draw.MUTED, false);
+			g.drawString(font, SolarButton.clip(font, "No catches yet. Go fishing!", cw - 2 * PAD), cx + PAD, y + 8, Draw.MUTED, false);
 			return y + 24 + GAP;
 		}
 		if (s.best != null) {
@@ -233,19 +233,19 @@ final class TrackerScreen extends Screen {
 		return y;
 	}
 
-	private int heading(GuiGraphicsExtractor g, int y, String text) {
-		g.text(font, text, cx + 2, y + 5, Draw.GOLD, false);
+	private int heading(GuiGraphics g, int y, String text) {
+		g.drawString(font, text, cx + 2, y + 5, Draw.GOLD, false);
 		return y + 17;
 	}
 
-	private void catchRow(GuiGraphicsExtractor g, int y, Catch c, int oddsColor) {
+	private void catchRow(GuiGraphics g, int y, Catch c, int oddsColor) {
 		String odds = c.odds() > 0 ? "1 in " + Catch.format(c.odds()) : c.fish() + " fish", money = "$" + Catch.format(c.money());
 		int left = cx + PAD, right = cx + cw - PAD, oddsX = right - font.width(odds), moneyX = right - 84 - font.width(money);
 		if (cw < 300) moneyX = oddsX; // no room for the money column
-		else g.text(font, money, moneyX, y, Draw.GOOD, false);
-		g.text(font, odds, oddsX, y, oddsColor, false);
+		else g.drawString(font, money, moneyX, y, Draw.GOOD, false);
+		g.drawString(font, odds, oddsX, y, oddsColor, false);
 		String name = SolarButton.clip(font, c.name(), moneyX - left - (c.isNew() ? 34 : 8));
-		g.text(font, name, left, y, c.color(), false);
-		if (c.isNew()) g.text(font, "NEW", left + font.width(name) + 6, y, Draw.GOLD, false);
+		g.drawString(font, name, left, y, c.color(), false);
+		if (c.isNew()) g.drawString(font, "NEW", left + font.width(name) + 6, y, Draw.GOLD, false);
 	}
 }

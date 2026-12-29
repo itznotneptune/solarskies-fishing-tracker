@@ -95,7 +95,7 @@ public final class TrackerTest implements FabricClientGameTest {
 			ctx.waitTicks(2);
 			ctx.waitForScreen(TrackerScreen.class);
 
-			ctx.runOnClient(c -> c.gui.setScreen(new TrackerScreen(true)));
+			ctx.runOnClient(c -> c.setScreen(new TrackerScreen(true)));
 			ctx.waitTicks(3);
 			ctx.takeScreenshot("all-time");
 			ctx.getInput().resizeWindow(854, 480);

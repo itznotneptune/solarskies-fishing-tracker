@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package dev.solarskies.fishtracker;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 /** The Solar look, shared with Solar Slayers: dark night-sky panels, a warm accent and soft rounded corners. */
 public final class Draw {
@@ -29,7 +29,7 @@ public final class Draw {
 	private Draw() {}
 
 	/** A filled rectangle with 1px-cut corners, which reads as rounded at GUI scale. */
-	public static void round(GuiGraphicsExtractor g, int x1, int y1, int x2, int y2, int color) {
+	public static void round(GuiGraphics g, int x1, int y1, int x2, int y2, int color) {
 		if (x2 - x1 < 3 || y2 - y1 < 3) {
 			g.fill(x1, y1, x2, y2, color);
 			return;
@@ -40,13 +40,13 @@ public final class Draw {
 	}
 
 	/** Rounded panel with a 1px border. */
-	public static void panel(GuiGraphicsExtractor g, int x1, int y1, int x2, int y2, int fill, int border) {
+	public static void panel(GuiGraphics g, int x1, int y1, int x2, int y2, int fill, int border) {
 		round(g, x1, y1, x2, y2, border);
 		round(g, x1 + 1, y1 + 1, x2 - 1, y2 - 1, fill);
 	}
 
 	/** Pill-shaped bar (toggle tracks). */
-	public static void pill(GuiGraphicsExtractor g, int x1, int y1, int x2, int y2, int color) {
+	public static void pill(GuiGraphics g, int x1, int y1, int x2, int y2, int color) {
 		if (y2 - y1 <= 4) {
 			round(g, x1, y1, x2, y2, color);
 			return;

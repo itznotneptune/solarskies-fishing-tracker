@@ -5,7 +5,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -38,7 +38,7 @@ public final class FishTracker implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		store = Store.load();
-		openKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.solarfishtracker.open", InputConstants.Type.KEYSYM, InputConstants.KEY_F8,
+		openKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.solarfishtracker.open", InputConstants.Type.KEYSYM, InputConstants.KEY_F8,
 				KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"))));
 		// Before the chat is drawn, so it also sees messages that Chat Tabs keeps out of the main chat.
 		ClientReceiveMessageEvents.GAME.register((message, overlay) -> { if (!overlay) onMessage(message, System.currentTimeMillis()); });
@@ -66,7 +66,7 @@ public final class FishTracker implements ClientModInitializer {
 	}
 
 	private static void tick(Minecraft mc) {
-		while (openKey.consumeClick()) if (mc.gui.screen() == null) mc.gui.setScreen(new TrackerScreen(false));
+		while (openKey.consumeClick()) if (mc.screen == null) mc.setScreen(new TrackerScreen(false));
 		if (unsaved && ++ticks >= SAVE_TICKS) {
 			ticks = 0;
 			unsaved = false;

@@ -3,7 +3,7 @@ package dev.solarskies.fishtracker;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 /** The small panel shown while playing. {@link TrackerScreen} draws it too, where it can be dragged. */
 final class Hud {
@@ -13,13 +13,13 @@ final class Hud {
 
 	private Hud() {}
 
-	static void draw(GuiGraphicsExtractor g) {
+	static void draw(GuiGraphics g) {
 		Minecraft mc = Minecraft.getInstance();
-		if (!FishTracker.store.hud || FishTracker.session.fish == 0 || mc.gui.hud.isHidden() || mc.gui.screen() instanceof TrackerScreen) return;
+		if (!FishTracker.store.hud || FishTracker.session.fish == 0 || mc.options.hideGui || mc.screen instanceof TrackerScreen) return;
 		panel(g, mc.font);
 	}
 
-	static void panel(GuiGraphicsExtractor g, Font font) {
+	static void panel(GuiGraphics g, Font font) {
 		Stats s = FishTracker.session;
 		String[][] rows = {
 				{"Fish", Catch.format(s.fish)},
@@ -39,8 +39,8 @@ final class Hud {
 
 		Draw.panel(g, x, y, x + w, y + h, Draw.PANEL, Draw.BORDER);
 		int left = x + PAD, right = x + w - PAD, ty = y + PAD;
-		g.text(font, "Fishing", left, ty, Draw.GOLD, true);
-		g.text(font, s.time(), right - font.width(s.time()), ty, Draw.MUTED, false);
+		g.drawString(font, "Fishing", left, ty, Draw.GOLD, true);
+		g.drawString(font, s.time(), right - font.width(s.time()), ty, Draw.MUTED, false);
 		g.fill(left, ty + 10, right, ty + 11, Draw.ACCENT_DIM);
 		ty += 13;
 		for (String[] r : rows) {
@@ -50,9 +50,9 @@ final class Hud {
 		if (best != null) row(g, font, left, right, ty + 3, best, s.best.color(), odds, Draw.GOLD);
 	}
 
-	static void row(GuiGraphicsExtractor g, Font font, int left, int right, int y, String a, int aColor, String b, int bColor) {
-		g.text(font, a, left, y, aColor, false);
-		g.text(font, b, right - font.width(b), y, bColor, false);
+	static void row(GuiGraphics g, Font font, int left, int right, int y, String a, int aColor, String b, int bColor) {
+		g.drawString(font, a, left, y, aColor, false);
+		g.drawString(font, b, right - font.width(b), y, bColor, false);
 	}
 
 	static double clamp(double v) { return Math.max(0, Math.min(1, v)); }

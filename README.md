@@ -16,7 +16,7 @@ Each Minecraft version has its own branch:
 | `1.21.11` (default) | 1.21.11 | 0.141.6+1.21.11 or newer | 21 or newer |
 | `26.2` | 26.2 | 0.161.0+26.2 or newer | 25 or newer |
 
-This is the `26.2` branch.
+This is the `1.21.11` branch.
 
 ## Install
 Put the jar for your Minecraft version in your `mods` folder, next to Fabric API. Needs Fabric Loader 0.19.5 or newer.
