@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "solarfishtracker",
+  "version": "${version}",
+  "name": "SolarSkies Fishing Tracker",
+  "description": "Tracks your SolarSkies fishing catches from chat: fish, money, Prestige XP, rarities and rates.",
+  "authors": ["ItzNotNeptune"],
+  "icon": "assets/solarfishtracker/icon.png",
+  "license": "LGPL-3.0-only",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.solarskies.fishtracker.FishTracker"] },
+  "depends": {
+    "java": ">=${java}",
+    "minecraft": "=${mc}",
+    "fabricloader": ">=${loader}",
+    "fabric-api": ">=${api}"
+  }
+}

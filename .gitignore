@@ -1,0 +1,12 @@
+.gradle/
+build/
+run/
+bin/
+out/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+mc1.21.11/
+mc26.2/
+*.log
